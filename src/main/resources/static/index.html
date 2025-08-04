@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Student</title></head>
+<body>
+<input id="name" placeholder="Name"><br>
+<input id="email" placeholder="Email"><br>
+<button onclick="addStudent()">Submit</button>
+
+<script>
+function addStudent() {
+  fetch("/students", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value
+    })
+  })
+  .then(res => {
+    if (!res.ok) throw new Error("HTTP error " + res.status);
+    return res.json();
+  })
+  .then(data => alert("Student added: " + data.name))
+  .catch(err => alert("Error: " + err.message));
+}
+</script>
+</body>
+</html>
