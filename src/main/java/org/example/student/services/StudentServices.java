@@ -16,18 +16,23 @@ public class StudentServices {
     @Autowired
     private StudentRepository repo;
 
+    //create student
     public Student save(Student student) {
         return repo.save(student);
     }
 
+
+    // Fetch all students
     public List<Student> getAll() {
         return repo.findAll();
     }
 
+    // Get a student by ID
+
     public Student getById(String id) {
         return repo.findById(id).orElse(null);
     }
-
+//    // update a student by ID
     public Student update(String id, Student student) {
         Student old = repo.findById(id).orElse(null);
         if (old != null) {
@@ -37,6 +42,8 @@ public class StudentServices {
         }
         return null;
     }
+
+    // Delete a student by ID
 
     public void delete(String id) {
         repo.deleteById(id);
